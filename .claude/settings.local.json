@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "SlashCommand(/openspec:proposal)",
+      "Bash(openspec list:*)",
+      "Bash(openspec validate:*)",
+      "Bash(python -m py_compile:*)",
+      "Bash(tree:*)",
+      "Bash(awk:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
