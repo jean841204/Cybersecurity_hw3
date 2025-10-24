@@ -2,6 +2,12 @@
 
 A comprehensive machine learning system for automatically classifying spam messages with data preprocessing, model training, visualization, and web interface.
 
+## 🌐 Live Demo
+
+**Try it now:** [https://cybersecurityhw3-jeanchen.streamlit.app/](https://cybersecurityhw3-jeanchen.streamlit.app/)
+
+> **Note:** Due to Streamlit Cloud resource limitations, the training feature is disabled online. The demo uses a pre-trained model.
+
 ## Project Structure
 
 ```

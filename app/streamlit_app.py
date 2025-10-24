@@ -9,6 +9,7 @@ This application provides an interactive interface for:
 """
 
 import sys
+import os
 from pathlib import Path
 import time
 from datetime import datetime
@@ -29,6 +30,11 @@ from src.visualization import SpamVisualizer
 
 # Configure page
 st.set_page_config(**config.PAGE_CONFIG)
+
+# Detect if running on Streamlit Cloud
+IS_CLOUD = os.environ.get('STREAMLIT_SHARING_MODE') or os.environ.get('STREAMLIT_CLOUD')
+if IS_CLOUD:
+    st.sidebar.info("🌐 Running on Streamlit Cloud - Training disabled due to resource limits")
 
 
 def load_data():
@@ -183,6 +189,21 @@ def page_data_exploration():
 def page_model_training():
     st.header("🤖 Model Training")
     st.markdown("Train and evaluate spam classification models.")
+
+    # Check if running on cloud
+    if IS_CLOUD:
+        st.warning("⚠️ Model training is disabled on Streamlit Cloud due to resource limitations.")
+        st.info("💡 **To use this app on Streamlit Cloud:**\n"
+                "1. Train the model locally: `python src/model_training.py`\n"
+                "2. Commit the model files (`models/*.pkl`) to your GitHub repository\n"
+                "3. The app will automatically load the pre-trained model")
+
+        # Show existing model info if available
+        if check_model_exists():
+            st.success("✅ Pre-trained model detected and ready to use!")
+        else:
+            st.error("❌ No pre-trained model found. Please train locally and upload model files.")
+        return
 
     # Training configuration
     st.subheader("Training Configuration")

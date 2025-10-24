@@ -6,7 +6,8 @@
       "Bash(openspec validate:*)",
       "Bash(python -m py_compile:*)",
       "Bash(tree:*)",
-      "Bash(awk:*)"
+      "Bash(awk:*)",
+      "Bash(git add:*)"
     ],
     "deny": [],
     "ask": []

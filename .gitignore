@@ -43,8 +43,10 @@ data/processed/*.csv
 data/raw/*.csv.backup
 
 # Models (large files)
-models/*.pkl
-models/*.joblib
+# Note: For Streamlit Cloud deployment, you need to commit .pkl files
+# Uncomment the lines below if models are too large (>100MB) and use Git LFS instead
+# models/*.pkl
+# models/*.joblib
 models/*.h5
 models/*.pt
 
