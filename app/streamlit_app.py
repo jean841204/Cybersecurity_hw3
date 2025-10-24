@@ -31,10 +31,14 @@ from src.visualization import SpamVisualizer
 # Configure page
 st.set_page_config(**config.PAGE_CONFIG)
 
-# Detect if running on Streamlit Cloud
-IS_CLOUD = os.environ.get('STREAMLIT_SHARING_MODE') or os.environ.get('STREAMLIT_CLOUD')
+# IMPORTANT: Training is DISABLED by default for cloud deployment safety
+# Only enable training if explicitly running locally
+# Set environment variable: export ENABLE_TRAINING=true (for local development only)
+IS_CLOUD = os.environ.get('ENABLE_TRAINING') != 'true'
+
 if IS_CLOUD:
-    st.sidebar.info("🌐 Running on Streamlit Cloud - Training disabled due to resource limits")
+    st.sidebar.warning("🌐 Cloud Mode - Training Disabled")
+    st.sidebar.caption("For safety, training is disabled. Use pre-trained model.")
 
 
 def load_data():
